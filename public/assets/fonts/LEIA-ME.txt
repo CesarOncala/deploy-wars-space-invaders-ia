@@ -1,0 +1,3 @@
+Coloque aqui a fonte do titulo com o nome starjedi.woff2 ou starjedi.ttf
+(fonte 'Star Jedi', de Boba Fonts; confira a licenca antes de publicar).
+Sem o arquivo, o titulo usa Arial Black/Impact no mesmo estilo amarelo e preto.

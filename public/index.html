@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Deploy Wars: A Ameaça do Bug</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main id="app">
+    <section id="game-wrap" class="hidden">
+      <div id="stage"></div>
+    </section>
+
+    <aside id="panel" class="hidden">
+      <div id="avatar-box"><div id="avatar"></div><div id="char-name" class="char-name"></div></div>
+      <div class="stat"><span data-i18n="panel.pilot">PILOTO</span><strong id="player-name" class="name"></strong></div>
+      <div class="stat"><span data-i18n="panel.score">SCORE</span><strong id="score">0</strong></div>
+      <div class="stat"><span data-i18n="panel.lives">VIDAS</span><strong id="lives">♥♥♥</strong></div>
+      <div class="stat"><span id="wave-label" data-i18n="panel.wave">ONDA</span><strong id="wave">1</strong></div>
+      <div class="stat"><span data-i18n="panel.shot">TIRO</span><strong id="shot-level">1</strong></div>
+      <button id="reserve" class="reserve" type="button" data-i18n-title="reserve.title"><span class="reserve-slot" id="reserve-slot"></span><span class="reserve-txt"><b data-i18n="panel.reserve">RESERVA</b><small id="reserve-hint" data-i18n="reserve.empty">vazia</small></span></button>
+      <div id="save-status" class="save" role="status"></div>
+      <button id="btn-pause" class="pause-btn" type="button" data-i18n="btn.pause" data-i18n-title="btn.pause.title">⏸ Pausa</button>
+      <div class="audio">
+        <div class="row"><button id="btn-sfx" type="button" data-i18n="btn.sfx">🔊 SFX</button>
+          <input id="vol-sfx" type="range" min="0" max="1" step="0.05" value="0.7" aria-label="Volume SFX"></div>
+        <div class="row"><button id="btn-bgm" type="button" data-i18n="btn.bgm">🎵 Trilha</button>
+          <input id="vol-bgm" type="range" min="0" max="1" step="0.05" value="0.4" aria-label="Volume trilha"></div>
+      </div>
+    </aside>
+
+    <section id="screen-start" class="overlay">
+      <div class="card wide">
+        <button id="btn-lang" class="lang-btn" type="button" data-i18n="lang.switch">English</button>
+        <button id="btn-credits" class="lang-btn credits-btn" type="button" data-i18n="btn.credits">Créditos</button>
+        <h1 class="sw-logo" aria-label="Deploy Wars"><span>Deploy</span><span>Wars</span></h1>
+        <h2 class="sw-sub" data-i18n="logo.sub">A Ameaça do Bug</h2>
+        <p class="sw-tag" data-i18n="logo.tag">Desafio START() WARS — Missão Deploy · Time ACMS</p>
+        <div class="cols">
+          <div class="col">
+            <form id="form-start" autocomplete="off">
+              <div class="form-col"><label class="field-label" for="nick" data-i18n="nick.label">Apelido do piloto (3 a 12 caracteres)</label>
+              <input id="nick" name="nick" type="text" minlength="3" maxlength="12" required placeholder="Seu apelido" data-i18n-ph="nick.ph">
+              <h4><span data-i18n="pick.char">Seu personagem</span> <small id="char-label"></small></h4>
+              <div id="char-grid" class="char-grid" role="listbox" aria-label="Personagens"></div>
+              </div><div class="form-col side"><h4><span data-i18n="pick.ship">Sua nave</span> <small id="ship-label"></small></h4>
+              <div id="ship-grid" class="ship-grid" role="listbox" aria-label="Naves"></div>
+              <h4><span data-i18n="pick.droid">Seu droide</span> <small id="droid-label"></small></h4>
+              <div id="droid-grid" class="droid-grid" role="listbox" aria-label="Droides"></div>
+              <h4 data-i18n="pick.mode">Modo de jogo</h4>
+              <div id="mode-grid" class="mode-grid" role="radiogroup" aria-label="Modo de jogo">
+                <button type="button" data-mode="normal" role="radio"><b data-i18n="mode.normal">Campanha</b><small data-i18n="mode.normal.d"></small></button>
+                <button type="button" data-mode="bossrush" role="radio"><b data-i18n="mode.rush">☠ Boss Rush</b><small data-i18n="mode.rush.d"></small></button>
+              </div>
+              <p id="msg-start" class="msg err" role="alert"></p>
+              <button id="btn-start" class="primary" type="submit" data-i18n="btn.play">JOGAR</button></div>
+            </form>
+
+          </div>
+          <div class="col board">
+            <h3 data-i18n="top.title">🏆 Top 10</h3>
+            <ol class="top" id="top-start"></ol>
+            <h3 data-i18n="howto.title">Como jogar</h3>
+            <ul class="howto" data-i18n-html="howto.html"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="screen-credits" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="credits-title">
+      <div class="card pause-card">
+        <h1 class="sw-logo" id="credits-title"><span data-i18n="credits.title">Créditos</span></h1>
+        <p class="credits-label" data-i18n="credits.by">Criado por</p>
+        <p class="credits-names">Rafael <span>&amp;</span> César</p>
+        <p class="sw-tag" data-i18n="logo.tag">Desafio START() WARS — Missão Deploy · Time ACMS</p>
+        <div class="over-actions">
+          <button id="btn-credits-close" class="primary" type="button" data-i18n="btn.close">Fechar</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="screen-pause" class="overlay hidden" aria-label="Jogo pausado">
+      <div class="card pause-card">
+        <h1 class="sw-logo"><span data-i18n="pause.title">Pausa</span></h1>
+        <p class="final">Score: <strong id="pause-score">0</strong> · <span data-i18n="pause.wave">Onda</span> <b id="pause-wave">1</b></p>
+        <div class="over-actions">
+          <button id="btn-resume" class="primary big" type="button" data-i18n="btn.resume">▶ CONTINUAR</button>
+        </div>
+        <div class="over-actions">
+          <button id="btn-restart" class="secondary" type="button" data-i18n="btn.restart">↻ Reiniciar partida</button>
+          <button id="btn-quit" class="secondary" type="button" data-i18n="btn.menu">Menu</button>
+        </div>
+        <p class="hint" data-i18n="pause.hint">P ou Esc para continuar</p>
+      </div>
+    </section>
+
+    <section id="screen-over" class="overlay hidden">
+      <div class="card">
+        <h1>GAME OVER</h1>
+        <div id="over-avatar" class="over-avatar"></div>
+        <p class="final"><span data-i18n="over.final">Score final:</span> <strong id="final-score">0</strong> · <span data-i18n="over.pilot">Piloto:</span> <b id="over-name"></b></p>
+        <p id="msg" class="msg" role="status"></p>
+        <div class="over-actions">
+          <button id="btn-again" class="primary big" type="button" data-i18n="btn.again">▶ JOGAR DE NOVO</button>
+          <button id="btn-change" class="secondary" type="button" data-i18n="btn.change">Menu / trocar piloto</button>
+        </div>
+        <p class="hint" data-i18n="over.hint">Enter ou R para jogar de novo</p>
+        <h3 data-i18n="top.title">🏆 Top 10</h3>
+        <ol class="top" id="top-over"></ol>
+      </div>
+    </section>
+    <div id="droid" class="droid hidden" aria-live="polite">
+      <div class="droid-bubble"></div>
+      <canvas width="120" height="150" aria-hidden="true"></canvas>
+      <div class="droid-name"></div>
+    </div>
+  </main>
+
+  <script src="./vendor/pixi.min.js"></script>
+  <script src="./assets/sprites/sprites-config.js"></script>
+  <script src="./assets/audio/audio-config.js"></script>
+  <script src="./js/i18n.js"></script>
+  <script src="./js/audio.js"></script>
+  <script src="./js/game.js"></script>
+  <script src="./js/droid.js"></script>
+  <script src="./js/main.js"></script>
+</body>
+</html>

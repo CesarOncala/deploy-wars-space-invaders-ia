@@ -1,0 +1,17 @@
+[Unit]
+Description=START() WARS - Missao Deploy
+After=network.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/home/ubuntu/start-wars
+Environment=NODE_ENV=production
+Environment=PORT=3000
+Environment=BASE_PATH=/dupla08/
+ExecStart=/usr/bin/node server/index.js
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

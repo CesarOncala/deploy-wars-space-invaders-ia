@@ -1,0 +1,207 @@
+[
+    {
+        "id":  "adonias-stormtropper",
+        "name":  "Adonias",
+        "role":  "StormTropper"
+    },
+    {
+        "id":  "ailton-stormtropper",
+        "name":  "Ailton",
+        "role":  "StormTropper"
+    },
+    {
+        "id":  "andre-rebelde",
+        "name":  "André",
+        "role":  "Rebelde"
+    },
+    {
+        "id":  "andrew-r2d2",
+        "name":  "Andrew",
+        "role":  "R2D2"
+    },
+    {
+        "id":  "candy-rebelde",
+        "name":  "Candy",
+        "role":  "Rebelde"
+    },
+    {
+        "id":  "cezar-arc-tropper",
+        "name":  "Cezar",
+        "role":  "Arc Tropper"
+    },
+    {
+        "id":  "diego-darth-maul",
+        "name":  "Diego",
+        "role":  "Darth Maul"
+    },
+    {
+        "id":  "ebenezer-arc-tropper",
+        "name":  "Ebenezer",
+        "role":  "Arc Tropper"
+    },
+    {
+        "id":  "elton-jango-fett",
+        "name":  "Elton",
+        "role":  "Jango Fett"
+    },
+    {
+        "id":  "fernanda-jedi-rey",
+        "name":  "Fernanda",
+        "role":  "Jedi Rey"
+    },
+    {
+        "id":  "hevid-general-thrawn",
+        "name":  "Hevid",
+        "role":  "General Thrawn"
+    },
+    {
+        "id":  "isaldo-qui-gon-jinn",
+        "name":  "Isaldo",
+        "role":  "Qui-Gon-Jinn"
+    },
+    {
+        "id":  "jean-senador",
+        "name":  "Jean",
+        "role":  "Senador"
+    },
+    {
+        "id":  "jesse-piloto-rebelde",
+        "name":  "Jessé",
+        "role":  "PIloto Rebelde"
+    },
+    {
+        "id":  "jessica-grogu",
+        "name":  "Jéssica",
+        "role":  "Grogu"
+    },
+    {
+        "id":  "jodaias-ewok",
+        "name":  "Jodaias",
+        "role":  "Ewok"
+    },
+    {
+        "id":  "jose-oficial-do-imperio",
+        "name":  "José",
+        "role":  "Oficial do império"
+    },
+    {
+        "id":  "keisy-padme",
+        "name":  "Keisy",
+        "role":  "Padme"
+    },
+    {
+        "id":  "maiane-jedi-luminara",
+        "name":  "Maiane",
+        "role":  "Jedi Luminara"
+    },
+    {
+        "id":  "matheus-ewok",
+        "name":  "Matheus",
+        "role":  "Ewok"
+    },
+    {
+        "id":  "nathan-ewok",
+        "name":  "Nathan",
+        "role":  "Ewok"
+    },
+    {
+        "id":  "nicolas-stormtropper",
+        "name":  "Nicolas",
+        "role":  "StormTropper"
+    },
+    {
+        "id":  "nilton-yoda",
+        "name":  "Nilton",
+        "role":  "Yoda"
+    },
+    {
+        "id":  "paulo-darth-vader",
+        "name":  "Paulo",
+        "role":  "Darth Vader"
+    },
+    {
+        "id":  "pedro-stormtropper",
+        "name":  "Pedro",
+        "role":  "StormTropper"
+    },
+    {
+        "id":  "rafael-dona-arc-tropper",
+        "name":  "Rafael Dona",
+        "role":  "Arc Tropper"
+    },
+    {
+        "id":  "rafael-tavares-c3po",
+        "name":  "Rafael Tavares",
+        "role":  "C3PO"
+    },
+    {
+        "id":  "richard-stormtropper",
+        "name":  "Richard",
+        "role":  "StormTropper"
+    },
+    {
+        "id":  "rodrigo-luke-skywalker",
+        "name":  "Rodrigo",
+        "role":  "Luke Skywalker"
+    },
+    {
+        "id":  "samuel-han-solo",
+        "name":  "Samuel",
+        "role":  "Han Solo"
+    },
+    {
+        "id":  "samuel-alkimin-stormtropper",
+        "name":  "Samuel Alkimin",
+        "role":  "StormTropper"
+    },
+    {
+        "id":  "samuel-lopez-jedi-windu",
+        "name":  "Samuel Lopez",
+        "role":  "Jedi Windu"
+    },
+    {
+        "id":  "sherry-leia",
+        "name":  "Sherry",
+        "role":  "Leia"
+    },
+    {
+        "id":  "thania-rebelde",
+        "name":  "Thania",
+        "role":  "Rebelde"
+    },
+    {
+        "id":  "thiago-ewok",
+        "name":  "Thiago",
+        "role":  "Ewok"
+    },
+    {
+        "id":  "tiago-moises-palpatine",
+        "name":  "Tiago Moisés",
+        "role":  "Palpatine"
+    },
+    {
+        "id":  "walter-chewbacca",
+        "name":  "Walter",
+        "role":  "Chewbacca"
+    },
+    {
+        "id":  "wellington-oficial-imperio",
+        "name":  "Wellington",
+        "role":  "Oficial Império"
+    },
+    {
+        "id":  "willian-count-dooku",
+        "name":  "Willian",
+        "role":  "Count Dooku"
+    },
+    {
+        "id":  "zanella-obi-wan",
+        "name":  "Zanella",
+        "role":  "Obi-Wan"
+    },
+    {
+        "id":  "zildo-mandaloriano",
+        "name":  "Zildo",
+        "role":  "Mandaloriano"
+    }
+]

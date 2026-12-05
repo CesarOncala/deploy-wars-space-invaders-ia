@@ -1,0 +1,20 @@
+{
+  "name": "start-wars",
+  "version": "1.0.0",
+  "description": "START() WARS - Missao Deploy (Space Invaders 2D)",
+  "main": "server/index.js",
+  "private": true,
+  "license": "ISC",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "express": "^4.22.3",
+    "pixi.js": "^7.4.3"
+  }
+}
