@@ -2,7 +2,7 @@
 
 ![Deploy Wars](docs/banner.png)
 
-Jogo de nave 2D no navegador, no estilo Space Invaders / Sonic Wings, com tema Star Wars, feito para o desafio **START() WARS — Missão Deploy** (Time ACMS, dupla08). Frontend em JavaScript puro com PixiJS (WebGL) e backend Node.js + Express com placar em SQLite.
+Jogo de nave 2D no navegador, no estilo Space Invaders / Sonic Wings, com tema Star Wars, feito para o desafio **START() WARS — Missão Deploy** (Time ACMS, dupla08). Frontend em JavaScript puro com PixiJS (WebGL) e backend Node.js + Express com placar em SQLite. Construído em cerca de **2h30** orquestrando IA (Kiro), e vencedor do torneio.
 
 **Jogar:** https://deploy-wars.vercel.app/
 
