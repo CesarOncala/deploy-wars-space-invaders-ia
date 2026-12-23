@@ -172,17 +172,47 @@
     return { status: res.status, ok: res.ok, data };
   }
 
+  // Placar local (localStorage): guarda os melhores scores deste navegador,
+  // como adicional ao placar do servidor (SQLite). Assim o Top 10 nao zera
+  // em hospedagens sem disco persistente (ex.: Vercel).
+  const LOCAL_SCORES_KEY = 'sw.scores';
+  function loadLocalScores() {
+    try {
+      const rows = JSON.parse(localStorage.getItem(LOCAL_SCORES_KEY) || '[]');
+      return Array.isArray(rows) ? rows.filter((r) => r && typeof r.nickname === 'string' && Number.isFinite(r.score)) : [];
+    } catch { return []; }
+  }
+  function saveLocalScore(nickname, score) {
+    if (!nickname || !Number.isFinite(score) || score <= 0) return;
+    const rows = loadLocalScores();
+    const existing = rows.find((r) => r.nickname === nickname);
+    if (existing) existing.score = Math.max(existing.score, score);
+    else rows.push({ nickname, score });
+    rows.sort((a, b) => b.score - a.score);
+    try { localStorage.setItem(LOCAL_SCORES_KEY, JSON.stringify(rows.slice(0, 10))); } catch { /* ignore */ }
+  }
+  function mergeScores(serverRows) {
+    const best = new Map();
+    for (const r of [...(serverRows || []), ...loadLocalScores()]) {
+      if (!r || typeof r.nickname !== 'string' || !Number.isFinite(r.score)) continue;
+      best.set(r.nickname, Math.max(best.get(r.nickname) || 0, r.score));
+    }
+    return [...best.entries()].map(([nickname, score]) => ({ nickname, score }))
+      .sort((a, b) => b.score - a.score).slice(0, 10);
+  }
+
   async function renderTop(listEl) {
     let rows = null;
     try {
       const r = await getJson('./api/scores');
       if (r.ok && Array.isArray(r.data)) rows = r.data;
     } catch { /* offline */ }
+    rows = mergeScores(rows);
     listEl.replaceChildren();
-    if (!rows || rows.length === 0) {
+    if (rows.length === 0) {
       const li = document.createElement('li');
       li.className = 'empty';
-      li.textContent = rows ? T('top.empty') : T('top.down');
+      li.textContent = T('top.empty');
       listEl.appendChild(li);
       return;
     }
@@ -358,6 +388,7 @@
 
   // Envia o score da partida (checkpoint por onda ou final). Requisicoes em fila para manter a ordem.
   function saveScore(score, final) {
+    saveLocalScore(nickname, score);
     const token = sessionToken;
     queue = queue.then(async () => {
       if (!token) return { ok: false, error: T('msg.noSession') };
