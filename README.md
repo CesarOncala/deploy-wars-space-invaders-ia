@@ -2,7 +2,7 @@
 
 Jogo de nave 2D no navegador, no estilo Space Invaders / Sonic Wings, com tema Star Wars, feito para o desafio **START() WARS — Missão Deploy** (Time ACMS, dupla08). Frontend em JavaScript puro com PixiJS (WebGL) e backend Node.js + Express com placar em SQLite.
 
-**Jogar:** https://dupla08.184-194-31-153.sslip.io/
+**Jogar:** https://deploy-wars.vercel.app/
 
 > 🇺🇸 English version below.
 
@@ -120,7 +120,7 @@ deploy/                              exemplos de systemd, PM2 e Nginx para outra
 
 ## Deploy
 
-O evento entrega para cada dupla uma máquina compartilhada (Ubuntu 24.04, sem sudo), uma porta (3008) e um endereço HTTPS. O Caddy do evento recebe o tráfego em `https://dupla08.184-194-31-153.sslip.io/` e repassa para `127.0.0.1:3008`. As regras são responder HTTP na porta, voltar sozinho após reboot e guardar os dados em disco.
+O evento entrega para cada dupla uma máquina compartilhada (Ubuntu 24.04, sem sudo), uma porta (3008) e um endereço HTTPS. O Caddy do evento recebe o tráfego em `https://deploy-wars.vercel.app/` e repassa para `127.0.0.1:3008`. As regras são responder HTTP na porta, voltar sozinho após reboot e guardar os dados em disco.
 
 Escolhemos o **jeito "sem Docker"** do guia do evento, porque o Node 22 já vem instalado e o SQLite nativo dispensa banco separado:
 
@@ -198,7 +198,7 @@ Não há segredos no código. A API valida e sanitiza toda entrada, limita requi
 
 **Deploy Wars: The Bug Menace** is a Star Wars-themed 2D browser shooter (Space Invaders / Sonic Wings style) built for the START() WARS deploy challenge. It has a Campaign mode with 5 bosses that turns into endless waves, a Boss Rush mode, permanent shot upgrades, five power-ups, 41 playable characters with a reactive avatar, a commentating droid, Portuguese/English UI, pause and instant restart, and a server-side Top 10. The frontend is plain JavaScript with PixiJS (WebGL) and the Web Audio API, with no framework and no build step. The backend is Node.js 22 + Express with SQLite through the built-in `node:sqlite`, a session-token scoreboard API with validation and per-IP rate limiting, and 10 API tests on `node:test`. It is deployed on Ubuntu with `systemd --user` behind Caddy.
 
-**Play:** https://dupla08.184-194-31-153.sslip.io/
+**Play:** https://deploy-wars.vercel.app/
 
 **Run locally (Node.js 22.13+):**
 
